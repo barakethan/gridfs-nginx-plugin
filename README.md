@@ -33,6 +33,12 @@ FOR MAC:
      * sometimes mac show: comparison of integers of different signs: 'size_t'
       (aka 'unsigned long') and 'int' [-Werror,-Wsign-compare] fix these issues.
 
+FOR LINUX:
+     if the build fails with: comparison between signed and unsigned integer
+      expressions [-Werror=sign-compare] (e.g. in **mongo-c-driver** src/env.c),
+      rerun configure adding `--with-cc-opt="-Wno-sign-compare"`:
+     `./configure --add-module=</path/to/gridfs-nginx-plugin folder> --with-cc-opt="-Wno-sign-compare"`
+
 9. Run make by:
     `make`
 10. Run make install by:
